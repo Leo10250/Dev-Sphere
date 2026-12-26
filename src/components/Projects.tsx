@@ -19,7 +19,7 @@ export default function Projects() {
             </a>
             <span className="caption">
               <span id={`caption-${repo}`}>{caption}</span>
-              {api && <> · <a href={`${github}/${api}`} aria-label={`${name} API`}>API</a></>}
+              {api && <>&nbsp;·&nbsp;<a href={`${github}/${api}`} aria-label={`${name} API`}>API</a></>}
             </span>
           </li>
         ))}

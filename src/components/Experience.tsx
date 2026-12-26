@@ -5,8 +5,9 @@ export default function Experience() {
     <section id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Work &amp; education</h2>
       <ul className="history" role="list">
-        {background.map(({ name, roles }) => (
+        {background.map(({ name, logo, roles }) => (
           <li key={name}>
+            <img className="organization-logo" src={`${import.meta.env.BASE_URL}organizations/${logo}`} width="36" height="36" alt="" />
             <h3>{name}</h3>
             <div>
               {roles.map(({ title, dates, years }) => (
