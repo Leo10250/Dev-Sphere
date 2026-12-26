@@ -1,15 +1,19 @@
-## Visit the Website!
+# Leo Zhang
 
-[https://leo10250.github.io/Dev-Sphere/](https://leo10250.github.io/Dev-Sphere/)
+[Personal website](https://leo10250.github.io/Dev-Sphere/) built with React, TypeScript, and Vite.
 
-## To install necessary packages
+## Local development
 
-Run `npm i`
+Use Node.js 22.12+ and npm. Run `npm ci` and `npm run dev`, then open the printed URL including `/Dev-Sphere/`.
 
-## To start local server
+## Updating the site
 
-Run `npm run dev`
+- Edit roles, projects, and contact links in `src/profile.ts`. Update the introduction in `src/components/HeroContainer.tsx` and the metadata in `index.html` when changing jobs.
+- Replace `public/Wanquan-Zhang-Resume.pdf` to update the résumé at its existing URL.
+- The two panoramas and project icons are in `src/assets/images/`. Each frame of `projects.png` is 26 × 26 pixels. The social preview is `public/leo-zhang.png`.
 
-## To deploy on GitHib
+## Build and publish
 
-Run `npm run deploy`
+`npm run build` checks TypeScript, bundles assets, and renders the page into `dist/index.html` for GitHub Pages. Use `npm run preview` to inspect the production build, including the rendered HTML and PDF link.
+
+`npm run deploy` rebuilds and publishes `dist/` to the `gh-pages` branch. If changing hosts, update the Vite base, package homepage, and social image URL together.

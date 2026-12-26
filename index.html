@@ -1,17 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="./src/assets/images/website-icon.jpg" />
-    <link
-      href="https://fonts.googleapis.com/css?family=Poppins"
-      rel="stylesheet"
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leo Zhang — Software Engineer at PlayStation</title>
+    <meta name="author" content="Wanquan (Leo) Zhang" />
+    <meta property="og:title" content="Leo Zhang — Software Engineer at PlayStation" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:image" content="https://leo10250.github.io/Dev-Sphere/leo-zhang.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Leo Zhang, Software Engineer. Pixel art of the Golden Gate Bridge at sunset." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:description" content="Work, projects, and contact information for Leo Zhang, a software engineer in the San Francisco Bay Area." />
+    <meta
+      name="description"
+      content="Wanquan (Leo) Zhang, software engineer at PlayStation in the San Francisco Bay Area. Experience at Discover, projects, résumé, and contact information."
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Leo Zhang's Landing</title>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="license" href="%BASE_URL%credits.txt" />
+    <link rel="preload" href="/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "night") {
+          document.documentElement.dataset.theme = "night";
+        }
+      } catch {
+        // Private browsing may disable storage.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript><style>button { display: none; }</style></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

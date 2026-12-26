@@ -1,94 +1,41 @@
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
-import "./Navbar.scss";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars } from "@fortawesome/free-solid-svg-icons";
-import personal_resume from "../assets/documents/Wanquan-Zhang-Resume.pdf";
+import { useEffect, useState } from "react";
+import { Icon, SkyIcon } from "./Icons";
 
-function Navbar() {
-  const [click, setClick] = useState(false);
-  const [button, setButton] = useState(true);
-
-  const handleClick = () => setClick(!click);
-  const closeMobileMenu = () => setClick(false);
-
-  let location = useLocation();
-
-  const showButton = () => {
-    if (window.innerWidth <= 960) {
-      setButton(false);
-    } else {
-      setButton(true);
-    }
-  };
+export default function NavBar() {
+  const [night, setNight] = useState(false);
 
   useEffect(() => {
-    showButton();
+    setNight(document.documentElement.dataset.theme === "night");
   }, []);
 
-  window.addEventListener("resize", showButton);
+  function toggleTheme() {
+    const theme = night ? "day" : "night";
+    setNight(!night);
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Keep the toggle usable even if this preference cannot be saved.
+    }
+  }
+
   return (
-    <>
-      <nav className="nav-bar">
-        <div className="navbar-container">
-          <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
-            <h1>Leo Zhang</h1>
-          </Link>
-          <div className="menu-icon" onClick={handleClick}>
-            <FontAwesomeIcon icon={faBars} />
-          </div>
-          <ul className={click ? "nav-menu active" : "nav-menu"}>
-            <li
-              className={`nav-item ${
-                location.pathname === "/" ? "active" : ""
-              }`}
-            >
-              <Link to="/" className="nav-links" onClick={closeMobileMenu}>
-                Home
-              </Link>
-            </li>
-            <li
-              className={`nav-item ${
-                location.pathname === "/projects" ? "active" : ""
-              }`}
-            >
-              <Link
-                to="/projects"
-                className="nav-links"
-                onClick={closeMobileMenu}
-              >
-                Projects
-              </Link>
-            </li>
-            <li
-              className={`nav-item ${
-                location.pathname === "/contact" ? "active" : ""
-              }`}
-            >
-              <Link
-                to="/contact"
-                className="nav-links"
-                onClick={closeMobileMenu}
-              >
-                Contact
-              </Link>
-            </li>
-            <li className="nav-item">
-              <a
-                href={personal_resume}
-                className="nav-links"
-                onClick={closeMobileMenu}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Resume
-              </a>
-            </li>
-          </ul>
-        </div>
-      </nav>
-    </>
+    <nav className="navigation" aria-label="Main">
+      <a href="#top" aria-label="Leo Zhang home" className="monogram">
+        <svg viewBox="0 0 32 16" aria-hidden="true" fill="currentColor">
+          <path d="M0 0h5v12h8v4H0zM15 0h17v5h-3v3h-4v3h-3v1h10v4H15v-5h3V8h4V5h3V4H15z" />
+        </svg>
+      </a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a className="resume" href={`${import.meta.env.BASE_URL}Wanquan-Zhang-Resume.pdf`}
+        target="_blank" rel="noreferrer" aria-label="Résumé (PDF, opens in a new tab)">
+        Résumé <Icon name="arrow" />
+      </a>
+      <button className="theme-toggle" onClick={toggleTheme} type="button"
+        aria-label={night ? "Switch to day mode" : "Switch to night mode"}>
+        <SkyIcon night={night} />
+      </button>
+    </nav>
   );
 }
-
-export default Navbar;

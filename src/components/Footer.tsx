@@ -1,60 +1,43 @@
-import React, { ReactNode } from "react";
-import "./Footer.scss";
-import "./HeroContainer.scss";
+import { useEffect, useState } from "react";
+import { email, github, linkedin } from "../profile";
+import { Icon } from "./Icons";
 
-import EMAIL_ICON from "../assets/images/email Icon.jpg";
-import GITHUB_ICON from "../assets/images/Github Icon.jpg";
-import LINKEDIN_ICON from "../assets/images/Linkedin Icon.jpg";
+export default function Footer() {
+  const [message, setMessage] = useState("");
 
-interface Props {
-    children?: ReactNode;
+  useEffect(() => {
+    if (!message) return;
+    const timer = window.setTimeout(() => setMessage(""), 2800);
+    return () => window.clearTimeout(timer);
+  }, [message]);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setMessage("Copied");
+    } catch {
+      setMessage("Select the address to copy it.");
+    }
+  }
+
+  return (
+    <footer className="wrap" id="contact">
+      <h2>Contact</h2>
+      <div className="contact-links">
+        <div className="email">
+          <a href={`mailto:${email}`}>{email}</a>
+          <button type="button" onClick={copyEmail} aria-label="Copy email address">
+            <Icon name={message === "Copied" ? "check" : "copy"} />
+          </button>
+          <span role="status">{message}</span>
+        </div>
+        <a href={linkedin}>LinkedIn <Icon name="arrow" /></a>
+        <a href={github}>GitHub <Icon name="arrow" /></a>
+      </div>
+      <div className="signature">
+        <small>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Wanquan (Leo) Zhang</small>
+        <a href="#top">Back to top <Icon name="up" /></a>
+      </div>
+    </footer>
+  );
 }
-
-const Footer = ({ children }: Props) => {
-    return (
-        <>
-            <section className="footer">
-                <h1 className="footer-header center">{children}</h1>
-
-                <div className="footer-content">
-                    <a href="mailto: leoz10250@gmail.com">
-                        <img
-                            className="footer-img"
-                            src={EMAIL_ICON}
-                            alt="email"
-                        />
-                    </a>
-
-                    <a href="http://github.com/Leo10250" target="_blank">
-                        <img
-                            className="footer-img"
-                            src={GITHUB_ICON}
-                            alt="github"
-                        />
-                    </a>
-
-                    <a
-                        href="https://www.linkedin.com/in/wanquanzhang/"
-                        target="_blank"
-                    >
-                        <img
-                            className="footer-img"
-                            src={LINKEDIN_ICON}
-                            alt="linkedin"
-                        />
-                    </a>
-                </div>
-
-                <div className="footer-resume">
-                    <a href="Wanquan Zhang Resume (1).pdf" target="_blank">
-                        <button type="button" className="footer-btn">
-                            Resume
-                        </button>
-                    </a>
-                </div>
-            </section>
-        </>
-    );
-};
-
-export default Footer;
