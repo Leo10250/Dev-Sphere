@@ -24,6 +24,7 @@ export const projects = [
   {
     name: "ZoneSight",
     icon: "zonesight.svg",
+    artwork: "zonesight",
     caption: localized("Occupancy analytics from live video", "实时视频客流分析"),
     repo: "ZoneSight-UI",
     api: "ZoneSight-API",
