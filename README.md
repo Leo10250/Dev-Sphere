@@ -27,4 +27,6 @@ The gallery loads square artwork from `public/projects/`. Add new filenames to `
 
 `npm run build` checks TypeScript, bundles assets, and renders the page into `dist/index.html` for GitHub Pages. Use `npm run preview` to inspect the production build, including the rendered HTML and PDF link.
 
-`npm run deploy` rebuilds and publishes `dist/` to the `gh-pages` branch. If changing hosts, update the Vite base, package homepage, and social image URL together.
+Every push to `main`, including a merged pull request, runs [Deploy portfolio to GitHub Pages](https://github.com/Leo10250/Dev-Sphere/actions/workflows/deploy.yml). GitHub Actions installs dependencies from the lockfile, builds the site, and publishes only `dist/`. The Pages source in **Settings → Pages** is **GitHub Actions**.
+
+To republish without a code change, open the workflow, choose **Run workflow**, and select `main`. If changing hosts, update the Vite base, package homepage, and social image URL together.
