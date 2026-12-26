@@ -176,7 +176,7 @@ nav a:not(.resume), button {
 .project:focus-visible .app-icon { outline: 3px solid var(--focus); outline-offset: 4px; }
 .project:focus-visible .project-name { color: var(--focus); }
 .project-name { font-size: 1.1rem; margin-top: 0.85rem; letter-spacing: -0.025em; }
-.caption { display: block; color: var(--secondary); font-size: 0.93rem; }
+.caption { display: block; color: var(--secondary); font-size: 0.93rem; text-wrap: balance; }
 .caption a {
   position: relative;
   padding: 0.3rem 0.4rem;

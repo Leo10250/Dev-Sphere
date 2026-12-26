@@ -20,7 +20,7 @@ export const projects = [
   {
     name: "ZoneSight",
     icon: "zonesight.svg",
-    caption: "Real-time occupancy analytics",
+    caption: "Occupancy analytics from live video",
     repo: "ZoneSight-UI",
     api: "ZoneSight-API",
   },
