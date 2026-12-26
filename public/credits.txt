@@ -2,9 +2,6 @@ DM Sans by the DM Sans Project Authors
 https://github.com/googlefonts/dm-fonts
 SIL Open Font License 1.1 (see DM-Sans-LICENSE.txt)
 
-GitHub, LinkedIn and PlayStation icons from Font Awesome Free by Fonticons, Inc.
-https://fontawesome.com/license/free
-Creative Commons Attribution 4.0 International
-https://creativecommons.org/licenses/by/4.0/
-
-Brand marks belong to their respective owners.
+Newsreader by the Newsreader Project Authors
+https://github.com/productiontype/Newsreader
+SIL Open Font License 1.1 (see Newsreader-LICENSE.txt)

@@ -1,19 +1,18 @@
 export const github = "https://github.com/Leo10250";
 export const linkedin = "https://www.linkedin.com/in/wanquanzhang/";
 export const email = "leoz10250@gmail.com";
+export const resume = `${import.meta.env.BASE_URL}Wanquan-Zhang-Resume.pdf`;
 
 export const experience = [
   {
     company: "PlayStation",
-    logo: "playstation",
     role: "Software Engineer",
     dates: "May 2026 – Present",
     location: "San Mateo, CA",
   },
   {
     company: "Discover Financial Services",
-    logo: "discover",
-    role: "Software Engineer I → II",
+    role: "Software Engineer I and II",
     dates: "Aug 2023 – May 2026",
     location: "Chicago, IL",
     details: [
@@ -29,7 +28,6 @@ export const experience = [
   },
   {
     company: "Discover Financial Services",
-    logo: "discover",
     role: "Software Engineer Intern",
     dates: "Jun – Aug 2022",
     location: "Riverwoods, IL",
@@ -41,7 +39,6 @@ export const experience = [
   },
   {
     company: "708 Innovations",
-    logo: "innovations",
     role: "Software Engineer Intern",
     dates: "Jun – Sep 2021",
     location: "San Diego, CA",
@@ -53,36 +50,11 @@ export const experience = [
   },
 ] as const;
 
-export const projects = [
-  {
-    name: "Remilo",
-    repo: "Remilo",
-    image: "clock",
-    description: "An offline Android reminder app. Kotlin handles recurring alarms and home screen widgets even when the React Native app is closed.",
-  },
-  {
-    name: "Document Translation",
-    repo: "document-translation",
-    image: "book",
-    description: "A tool for translating Japanese books into Chinese. It pairs OCR text with the original pages for review, then builds a reflowable EPUB.",
-  },
-  {
-    name: "Jar Garden",
-    repo: "Jar-Garden",
-    image: "jar",
-    description: "A mobile game I’m building in Godot. Tiny plant creatures live in a glass jar, grow in real time, and pass traits on to their offspring.",
-  },
-  {
-    name: "Patient Sync System",
-    repo: "Patient-Sync-System",
-    image: "records",
-    description: "A simulation of syncing patient records between services. A Redis queue retries failed jobs, and PostgreSQL keeps duplicate writes out.",
-  },
-  {
-    name: "ZoneSight",
-    repo: "ZoneSight-UI",
-    image: "camera",
-    description: "Draw a zone on a live camera feed to see how many people are in it and how long they stay. Built with React, FastAPI, and YOLOv8.",
-    backend: "ZoneSight-API",
-  },
-];
+export const projects = {
+  remilo: `${github}/Remilo`,
+  jarGarden: `${github}/Jar-Garden`,
+  translation: `${github}/document-translation`,
+  patientSync: `${github}/Patient-Sync-System`,
+  zoneSight: `${github}/ZoneSight-UI`,
+  zoneSightApi: `${github}/ZoneSight-API`,
+};

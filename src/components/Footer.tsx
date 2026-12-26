@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { email, github, linkedin } from "../profile";
-import { Icon } from "./Icons";
+import { email } from "../profile";
 
 export default function Footer() {
   const [message, setMessage] = useState("");
@@ -21,23 +20,17 @@ export default function Footer() {
   }
 
   return (
-    <footer className="wrap" id="contact">
-      <h2>Contact</h2>
-      <div className="contact-links">
-        <div className="email">
-          <a href={`mailto:${email}`}>{email}</a>
-          <button type="button" onClick={copyEmail} aria-label="Copy email address">
-            <Icon name={message === "Copied" ? "check" : "copy"} />
-          </button>
-          <span role="status">{message}</span>
-        </div>
-        <a href={linkedin}>LinkedIn <Icon name="arrow" /></a>
-        <a href={github}>GitHub <Icon name="arrow" /></a>
+    <footer id="contact">
+      <div className="email">
+        <a href={`mailto:${email}`}>{email}</a>
+        <button type="button" onClick={copyEmail} aria-label="Copy email address">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d={message === "Copied" ? "m4 12 5 5L20 6" : "M9 9h12v12H9zM15 5V3H3v12h2"} />
+          </svg>
+        </button>
+        <span role="status">{message}</span>
       </div>
-      <div className="signature">
-        <small>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Wanquan (Leo) Zhang</small>
-        <a href="#top">Back to top <Icon name="up" /></a>
-      </div>
+      <a href="#top">Back to top</a>
     </footer>
   );
 }

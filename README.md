@@ -8,9 +8,10 @@ Use Node.js 22.12+ and npm. Run `npm ci` and `npm run dev`, then open the printe
 
 ## Updating the site
 
-- Edit roles, projects, and contact links in `src/profile.ts`. Update the introduction in `src/components/HeroContainer.tsx` and the metadata in `index.html` when changing jobs.
+- Edit the work history, contact details, and project links in `src/profile.ts`. The introduction and project descriptions live in `src/components/Introduction.tsx` and `src/components/Projects.tsx`.
+- When changing jobs, update the introduction and the metadata in `index.html` as well as the work history.
 - Replace `public/Wanquan-Zhang-Resume.pdf` to update the résumé at its existing URL.
-- The two panoramas and project icons are in `src/assets/images/`. Each frame of `projects.png` is 26 × 26 pixels. The social preview is `public/leo-zhang.png`.
+- The portrait and social preview use `public/leo.jpg`. The small illustration uses `bay-day.png` and `bay-night.png` in `src/assets/images/`.
 
 ## Build and publish
 
