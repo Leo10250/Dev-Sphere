@@ -1,20 +1,15 @@
-import { HashRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import NavBar from "./components/NavBar";
-import Footer from "./components/Footer";
+import Introduction from "./components/Introduction";
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
 
-function App() {
-    return (
-        <>
-            <HashRouter>
-                <NavBar />
-                <Routes>
-                    <Route path="/" element={<Home />}></Route>
-                </Routes>
-                <Footer>Contact</Footer>
-            </HashRouter>
-        </>
-    );
+export default function App() {
+  return (
+    <>
+      <Introduction />
+      <main>
+        <Projects />
+        <Experience />
+      </main>
+    </>
+  );
 }
-
-export default App;

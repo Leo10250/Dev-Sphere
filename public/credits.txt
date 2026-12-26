@@ -1,0 +1,33 @@
+DM Sans by the DM Sans Project Authors
+https://github.com/googlefonts/dm-fonts
+SIL Open Font License 1.1 (see DM-Sans-LICENSE.txt)
+
+GitHub, LinkedIn and PlayStation icons from Font Awesome Free by Fonticons, Inc.
+https://fontawesome.com/license/free
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Brand marks belong to their respective owners.
+
+The work and education logos are stored locally.
+
+PlayStation mark, displayed in white on blue
+https://www.playstation.com/favicon.svg
+
+Discover
+https://www.linkedin.com/company/discover
+
+708 Innovations
+https://www.linkedin.com/company/708innovations
+
+UC San Diego trident, extracted from the campus icon
+https://ucsd.edu/favicon.ico
+
+Calm Leo uses the Discord logo from the original portfolio.
+https://discord.com/branding
+
+Remilo uses the Clear Ring launcher artwork.
+https://github.com/Leo10250/Remilo/blob/main/assets/brand/classic/masters/clear-ring.svg
+
+Jar Garden uses the Leaf Cap plant artwork.
+https://github.com/Leo10250/Jar-Garden/blob/main/assets/plants/leaf_cap.png

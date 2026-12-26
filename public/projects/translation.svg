@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 120 120">
+  <title>Document Translation</title>
+  <defs>
+    <linearGradient id="cover" x2=".35" y2="1">
+      <stop stop-color="#FF785B"/>
+      <stop offset="1" stop-color="#EE382F"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#cover)" d="M0 0h120v120H0z"/>
+  <g transform="rotate(-9 60 60)">
+    <rect x="24" y="21" width="66" height="81" rx="8" fill="#A51E24"/>
+    <rect x="24" y="16" width="68" height="81" rx="8" fill="#FFBFA7"/>
+  </g>
+  <rect x="30" y="21" width="65" height="82" rx="8" fill="#CA2D26"/>
+  <rect x="30" y="18" width="65" height="82" rx="8" fill="#FFFCF1"/>
+  <path d="M72 18h12v19l-6-4-6 4z" fill="#FFAB2D"/>
+  <path d="M60 40l4 6M42 51h41M52 52c4 15 15 26 30 32M74 52C70 68 60 78 43 84" fill="none" stroke="#D93029" stroke-width="6.6" stroke-linecap="round"/>
+</svg>

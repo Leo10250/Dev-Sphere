@@ -1,0 +1,364 @@
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #17171a;
+  --secondary: #62656c;
+  --hairline: #eaeaec;
+  --focus: #265cc7;
+  --ps: #0648b7;
+  --page-top: clamp(3rem, 8vh, 6rem);
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 100%/1.45 "DM Sans", system-ui, sans-serif;
+  letter-spacing: -0.018em;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --paper: #151518;
+  --ink: #f9f9fa;
+  --secondary: #a9a9b1;
+  --hairline: #303035;
+  --focus: #a3c7ff;
+  --ps: #85b4ff;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+ul { list-style: none; padding: 0; }
+a { text-decoration: none; color: inherit; }
+button {
+  border: none;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--secondary);
+  background: none;
+}
+
+button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+#root {
+  display: grid;
+  grid-template-columns: minmax(18.5rem, 1fr) minmax(0, 2fr);
+  align-items: start;
+  column-gap: clamp(3rem, 7.5vw, 6.5rem);
+  max-width: 74rem;
+  margin-inline: auto;
+  padding: var(--page-top) clamp(1.5rem, 5vw, 4.5rem) 4rem;
+}
+
+header {
+  position: sticky;
+  top: var(--page-top);
+}
+
+.portrait {
+  width: clamp(10rem, 17vw, 13.5rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 18%;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.2);
+  transform-origin: 55% top;
+}
+
+h1, h2, h3, strong, .project-name { font-weight: 650; }
+h1 { font-size: clamp(2.5rem, 4vw, 3.125rem); line-height: 1.12; letter-spacing: -0.055em; }
+h2 { font-size: 1.625rem; line-height: 1.25; letter-spacing: -0.04em; }
+h3 { font-size: 1.06rem; letter-spacing: -0.024em; font-weight: 610; }
+
+header h1 { margin-top: 1.75rem; }
+.role { font-size: 1.06rem; margin-top: 0.65rem; }
+.role strong { white-space: nowrap; font-weight: 600; }
+.playstation { color: var(--ps); width: 1.28em; vertical-align: -0.18em; margin-right: 0.27em; }
+.location { margin-top: 0.15rem; color: var(--secondary); font-size: 1rem; }
+.connect { margin-top: 1rem; }
+
+.actions, nav, .email, .section-heading, .section-heading a, .resume {
+  display: flex;
+  align-items: center;
+}
+
+.email { width: fit-content; position: relative; font-size: 0.98rem; }
+.email a { user-select: all; padding-block: 0.58rem; }
+.email span {
+  position: absolute;
+  bottom: 90%;
+  right: 0;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+.email span:empty { padding: 0; }
+.actions { margin-top: 0.6rem; }
+.actions > button { position: relative; margin-left: 1rem; }
+.actions > button::before {
+  position: absolute;
+  content: "";
+  left: -0.5rem;
+  height: 1.25rem;
+  width: 1px;
+  background: var(--hairline);
+}
+nav { gap: 0.25rem; }
+nav a:not(.resume), button {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+}
+
+.resume {
+  justify-content: center;
+  gap: 0.4rem;
+  margin-right: 0.5rem;
+  padding: 0.71rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 580;
+  border-radius: 0.8rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.github, .linkedin { height: 1.4rem; }
+.section-heading { justify-content: space-between; }
+.section-heading a {
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  margin-block: -0.5rem;
+  color: var(--secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.gallery {
+  --icon-width: clamp(5.25rem, 8vw, 6.625rem);
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.15rem 0.5rem;
+  text-align: center;
+}
+.gallery li { position: relative; }
+.project { display: flex; flex-direction: column; align-items: center; }
+/* Extend the repository link to the caption, keeping the separate API link on top. */
+.project::after { content: ""; position: absolute; inset: 0; }
+.project:focus-visible { outline: none; }
+.project:focus-visible .app-icon { outline: 3px solid var(--focus); outline-offset: 4px; }
+.project:focus-visible .project-name { color: var(--focus); }
+.project-name { font-size: 1.1rem; margin-top: 0.85rem; letter-spacing: -0.025em; }
+.caption { display: block; color: var(--secondary); font-size: 0.93rem; text-wrap: balance; }
+.caption a {
+  position: relative;
+  padding: 0.3rem 0.4rem;
+  margin-inline: -0.4rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.caption a:focus-visible {
+  outline-offset: -0.25rem;
+  color: var(--focus);
+  text-decoration: none;
+}
+
+.app-icon {
+  width: var(--icon-width);
+  aspect-ratio: 1;
+  border-radius: 23%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 2px #14161a18, 0 6px 12px -6px #0f112031;
+}
+.app-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #14151a0d, inset 0 1px 1px #ffffff45;
+}
+.app-icon img { width: 100%; height: auto; display: block; }
+.app-icon.plant {
+  background: linear-gradient(155deg, #d2edb2, #83c594 85%);
+}
+.plant img { transform: translateY(-2%); }
+
+#experience {
+  container-type: inline-size;
+  margin-top: 3.55rem;
+}
+
+.history { margin-top: 1rem; }
+.history li {
+  display: grid;
+  grid-template-columns: auto 9rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.8rem;
+  padding: 0.95rem 0;
+}
+.history li + li { border-top: 1px solid var(--hairline); }
+.organization-logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 22%;
+}
+.history p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.98rem;
+  color: var(--secondary);
+  text-wrap: balance;
+}
+.history p + p { margin-top: 0.6rem; }
+.dates {
+  text-align: right;
+  flex: none;
+  font-size: 0.905rem;
+  font-variant-numeric: tabular-nums;
+}
+.years { display: none; }
+
+@container (max-width: 38rem) {
+  .history li { grid-template-columns: auto minmax(0, 1fr); }
+  .organization-logo { grid-row: 1 / 3; align-self: start; margin-top: 0.2rem; }
+  .history p { margin-top: 0.22rem; }
+  .history p + p { margin-top: 0.3rem; }
+}
+
+@container (max-width: 29rem) {
+  .years { display: inline; }
+  .full-date { display: none; }
+}
+
+@media (hover: hover) {
+  .email a:hover, nav a:not(.resume):hover, button:hover, .caption a:hover, .section-heading a:hover {
+    color: var(--focus);
+  }
+  .resume:hover { background: var(--focus); }
+  .project:hover .project-name { color: var(--focus); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-name, a, button { transition: color 150ms, background-color 150ms; }
+  .app-icon { transition: transform 165ms ease-out; }
+  .project:active .app-icon { transform: scale(0.97); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project:hover:not(:active) .app-icon { transform: translateY(-4px); }
+}
+
+@media (max-width: 60rem) {
+  #root {
+    display: block;
+    max-width: 48rem;
+    padding-top: 3rem;
+  }
+  header {
+    position: static;
+    top: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "photo name"
+      "photo role"
+      "photo location"
+      "photo contact";
+    align-items: center;
+    column-gap: 1.8rem;
+    margin-bottom: 3.5rem;
+  }
+  .portrait { width: 11rem; grid-area: photo; }
+  header h1 { grid-area: name; margin-top: 0; }
+  .role { grid-area: role; margin-top: 0.4rem; }
+  .location { grid-area: location; }
+  .connect { grid-area: contact; }
+  .connect, .actions { margin-top: 0; }
+  .gallery { --icon-width: 6rem; }
+}
+
+@media (max-width: 38rem) {
+  #root { padding: 2rem 1.4rem; }
+  header {
+    grid-template-areas:
+      "photo name"
+      "photo location"
+      "role role"
+      "contact contact";
+    column-gap: 1.1rem;
+    margin-bottom: 2.4rem;
+  }
+  .portrait { width: 5rem; }
+  h1 { font-size: 2.1rem; align-self: end; }
+  .location { font-size: 0.92rem; align-self: start; }
+  .role { margin-top: 1.2rem; font-size: 1.04rem; }
+  .connect { margin-top: 0.2rem; }
+  h2 { font-size: 1.42rem; }
+  .section-heading a { font-size: 0.87rem; }
+  .actions { margin-top: 0.5rem; }
+  .actions > button { margin-left: auto; margin-right: -0.65rem; }
+  .actions > button::before { display: none; }
+  .gallery {
+    --icon-width: clamp(4.8rem, 21vw, 6rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.85rem 0.6rem;
+    margin-top: 1.75rem;
+  }
+  .project-name { font-size: 1rem; margin-top: 0.7rem; }
+  .caption { font-size: 0.85rem; }
+  #experience { margin-top: 2.75rem; }
+  h3 { font-size: 1rem; }
+  .history p { font-size: 0.9rem; }
+  .dates { font-size: 0.84rem; }
+}
+
+@media (max-width: 22rem) {
+  #root { padding-inline: 1rem; }
+  .portrait { width: 4.5rem; }
+  .caption { font-size: 0.795rem; }
+  .role { font-size: 0.97rem; }
+  .history li { column-gap: 0.6rem; }
+  .organization-logo { width: 2rem; height: 2rem; }
+  .history p { font-size: 0.875rem; }
+}
+
+@media (max-width: 19rem) {
+  .actions, nav { flex-wrap: wrap; }
+  .gallery { grid-template-columns: 1fr; }
+  .history p { flex-wrap: wrap; }
+  h1 { font-size: 1.7rem; }
+}
+
+@media (min-width: 60.01rem) and (max-height: 42rem) {
+  header { position: static; }
+}
