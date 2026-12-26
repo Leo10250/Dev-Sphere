@@ -31,3 +31,6 @@ https://github.com/Leo10250/Remilo/blob/main/assets/brand/classic/masters/clear-
 
 Jar Garden uses the Leaf Cap plant artwork.
 https://github.com/Leo10250/Jar-Garden/blob/main/assets/plants/leaf_cap.png
+
+ZoneSight uses the mark from ZoneSight UI.
+https://github.com/Leo10250/ZoneSight-UI/blob/9900f126bbca716bd3b38e4ee34b32222bc3f70a/public/mark.svg

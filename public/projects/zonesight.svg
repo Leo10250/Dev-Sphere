@@ -1,19 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 120 120">
-  <title>ZoneSight</title>
-  <defs>
-    <linearGradient id="blue" x1=".25" y1="0" x2=".75" y2="1">
-      <stop stop-color="#409CFA"/>
-      <stop offset="1" stop-color="#174DCC"/>
-    </linearGradient>
-  </defs>
-  <rect width="120" height="120" fill="url(#blue)"/>
-  <g fill="#fff">
-    <path id="blade" d="M55.09 43.5H97.53A41 41 0 0 0 68.7 19.93Z"/>
-    <use href="#blade" transform="rotate(60 60 60)"/>
-    <use href="#blade" transform="rotate(120 60 60)"/>
-    <use href="#blade" transform="rotate(180 60 60)"/>
-    <use href="#blade" transform="rotate(240 60 60)"/>
-    <use href="#blade" transform="rotate(300 60 60)"/>
-  </g>
-  <circle cx="60" cy="60" r="10.5" fill="#FFBE31"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="7" fill="#17191b"/>
+  <path d="M7 13V7h6m6 18h6v-6M19 7h6v6M7 19v6h6" stroke="#fff" stroke-width="2.25" stroke-linejoin="round"/>
+  <circle cx="16" cy="16" r="4" fill="white"/>
 </svg>

@@ -24,8 +24,9 @@ The gallery loads square artwork from `public/projects/`. Add new filenames to `
 
 - `remilo.svg` uses the [Clear Ring master](https://github.com/Leo10250/Remilo/blob/main/assets/brand/classic/masters/clear-ring.svg) with the launcher's `18 18 72 72` viewBox.
 - `jar-garden.webp` uses the [Leaf Cap plant](https://github.com/Leo10250/Jar-Garden/blob/main/assets/plants/leaf_cap.png), resized to 256 × 256 with Lanczos and encoded as lossless WebP. The `plant` style supplies the green background.
+- `zonesight.svg` uses the [ZoneSight mark](https://github.com/Leo10250/ZoneSight-UI/blob/9900f126bbca716bd3b38e4ee34b32222bc3f70a/public/mark.svg). The `zonesight` style adds a subtle border in dark mode.
 - `calm-leo.jpg` is the Discord artwork from the original portfolio.
-- The ZoneSight, translation skill, and HuffComp SVGs are editable originals for this portfolio.
+- The translation skill and HuffComp SVGs are editable originals for this portfolio.
 
 ## Build and publish
 
