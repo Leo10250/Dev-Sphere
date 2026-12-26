@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 120 120">
+  <title>HuffComp</title>
+  <defs>
+    <linearGradient id="gold" x2=".4" y2="1">
+      <stop stop-color="#FFE172"/>
+      <stop offset="1" stop-color="#FFAE21"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".3" y2="1">
+      <stop stop-color="#414758"/>
+      <stop offset="1" stop-color="#20202A"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#gold)" d="M0 0h120v120H0z"/>
+  <path d="M60 52C53 32 33 24 29-2h62C87 24 67 32 60 52Z" fill="#FFFAEC"/>
+  <g fill="none" stroke="#292936" stroke-width="6" stroke-linecap="round">
+    <path d="M29 4l-8 2m12 9-8 4m15 6-7 5m15 4-6 6M91 4l8 2M87 15l8 4m-15 6 7 5m-15 4 6 6"/>
+    <path d="M51 87h11m-4 9h11m-18 9h11m-4 9h11"/>
+  </g>
+  <path fill="#332619" opacity=".2" d="M44 53q0-9 9-9h14q9 0 9 9l-3 25q-1 8-9 8h-8q-8 0-9-8Z"/>
+  <path fill="url(#steel)" fill-rule="evenodd" d="M42 49q0-9 10-9h16q10 0 10 9l-4 24q-1 8-9 8H55q-8 0-9-8ZM53 67a4 4 0 0 0 4 4h6a4 4 0 0 0 0-8h-6a4 4 0 0 0-4 4Z"/>
+  <rect x="56.5" y="33" width="7" height="21" rx="3.5" fill="#FFF8DD"/>
+</svg>

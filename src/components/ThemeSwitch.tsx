@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 export default function ThemeSwitch() {
   const [night, setNight] = useState(false);
+  const label = night ? "Switch to light mode" : "Switch to dark mode";
 
   useEffect(() => {
     setNight(document.documentElement.dataset.theme === "night");
@@ -19,11 +20,7 @@ export default function ThemeSwitch() {
   }
 
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-label={night ? "Switch to light mode" : "Switch to dark mode"}
-    >
+    <button type="button" onClick={toggleTheme} aria-label={label} title={label}>
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
         {night ? (
           <>

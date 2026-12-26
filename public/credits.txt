@@ -2,6 +2,15 @@ DM Sans by the DM Sans Project Authors
 https://github.com/googlefonts/dm-fonts
 SIL Open Font License 1.1 (see DM-Sans-LICENSE.txt)
 
-Newsreader by the Newsreader Project Authors
-https://github.com/productiontype/Newsreader
-SIL Open Font License 1.1 (see Newsreader-LICENSE.txt)
+GitHub, LinkedIn and PlayStation icons from Font Awesome Free by Fonticons, Inc.
+https://fontawesome.com/license/free
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Brand marks belong to their respective owners.
+
+Remilo uses the Clear Ring launcher artwork.
+https://github.com/Leo10250/Remilo/blob/main/assets/brand/classic/masters/clear-ring.svg
+
+Jar Garden uses the Leaf Cap plant artwork.
+https://github.com/Leo10250/Jar-Garden/blob/main/assets/plants/leaf_cap.png

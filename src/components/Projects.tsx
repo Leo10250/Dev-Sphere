@@ -1,33 +1,29 @@
 import { github, projects } from "../profile";
+import { Arrow } from "./Marks";
 
 export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Side projects</h2>
-      <ul>
-        <li>
-          My Android app <a href={projects.remilo}>Remilo</a> can remind you on the last Friday
-          of every month, even when you’re offline and the app is closed.
-        </li>
-        <li>
-          I’m making a game in Godot called <a href={projects.jarGarden}>Jar Garden</a>.
-          You start with five little plants that look like dumplings. They grow while you’re away.
-        </li>
-        <li>
-          I made <a href={projects.translation}>Document Translation</a> to turn Japanese light
-          novels into Chinese EPUBs. It checks each translated passage against the original page.
-        </li>
-        <li>
-          In <a href={projects.patientSync}>Patient Sync System</a>, I used mock records to test
-          how to retry a failed transfer without saving the same record twice.
-        </li>
-        <li>
-          Draw a zone on a live video feed in <a href={projects.zoneSight}>ZoneSight</a>.
-          Its <a href={projects.zoneSightApi}>Python backend</a> tracks how many people are
-          in that area and how long they stay.
-        </li>
+      <div className="section-heading">
+        <h2 id="projects-title">Projects</h2>
+        <a href={`${github}?tab=repositories`}>All on GitHub <Arrow /></a>
+      </div>
+      <ul className="gallery" role="list">
+        {projects.map(({ name, icon, artwork, caption, repo, api }) => (
+          <li key={repo}>
+            <a className="project" href={`${github}/${repo}`} aria-describedby={`caption-${repo}`}>
+              <span className={artwork ? `app-icon ${artwork}` : "app-icon"}>
+                <img alt="" width="112" height="112" src={`${import.meta.env.BASE_URL}projects/${icon}`} />
+              </span>
+              <span className="project-name">{name}</span>
+            </a>
+            <span className="caption">
+              <span id={`caption-${repo}`}>{caption}</span>
+              {api && <> · <a href={`${github}/${api}`} aria-label={`${name} API`}>API</a></>}
+            </span>
+          </li>
+        ))}
       </ul>
-      <a className="more" href={`${github}?tab=repositories`}>More on GitHub</a>
     </section>
   );
 }

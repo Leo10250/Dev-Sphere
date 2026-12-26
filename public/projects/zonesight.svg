@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 120 120">
+  <title>ZoneSight</title>
+  <defs>
+    <linearGradient id="lens" x1="0" y1=".25" x2="1" y2=".75">
+      <stop stop-color="#94FFE5"/>
+      <stop offset="1" stop-color="#17CBBF"/>
+    </linearGradient>
+    <linearGradient id="body" x2=".6" y2="1">
+      <stop stop-color="#263B4A"/>
+      <stop offset="1" stop-color="#0A1520"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#body)" d="M0 0h120v120H0z"/>
+  <path d="M22 43V32a9 9 0 0 1 9-9h14m30 74h14a9 9 0 0 0 9-9V77" stroke="#F5FCFF" stroke-width="6.6" fill="none" stroke-linecap="round"/>
+  <path fill="url(#lens)" fill-rule="evenodd" d="M21 60Q60 9 99 60Q60 111 21 60ZM75.5 60a15.5 15.5 0 1 0-31 0 15.5 15.5 0 0 0 31 0Z"/>
+  <circle cx="60" cy="60" r="8.4" fill="#F5FCFF"/>
+  <circle cx="68" cy="52" r="4" fill="#F5FCFF"/>
+</svg>

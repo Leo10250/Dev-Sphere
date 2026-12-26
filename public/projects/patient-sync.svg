@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 120 120">
+  <title>Patient Sync System</title>
+  <defs>
+    <linearGradient id="blue" x2=".25" y2="1">
+      <stop stop-color="#238DFF"/>
+      <stop offset="1" stop-color="#254BD6"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2=".75" y2=".8">
+      <stop stop-color="#F5FCFF"/>
+      <stop offset="1" stop-color="#7EEBE9"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#blue)" d="M0 0h120v120H0z"/>
+  <path d="M43 43V29q0-9 9-9h16q9 0 9 9v14h14q9 0 9 9v7H79l-8-15q-3-6-6 0L54 68l-5-10q-2-4-6-4H20v-2q0-9 9-9z" fill="white"/>
+  <path d="M77 77v14q0 9-9 9H52q-9 0-9-9V77H29q-9 0-9-9v-7h22l9 17q3 6 6 0l11-24 4.5 8.5Q74 66 78 66h22v2q0 9-9 9z" fill="url(#mint)"/>
+</svg>
