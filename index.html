@@ -3,29 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Leo Zhang — Software Engineer at PlayStation</title>
+    <!-- page-head -->
     <meta name="author" content="Wanquan (Leo) Zhang" />
-    <meta property="og:title" content="Leo Zhang — Software Engineer at PlayStation" />
     <meta property="og:type" content="profile" />
-    <meta property="og:image" content="https://leo10250.github.io/Dev-Sphere/leo.jpg" />
     <meta property="og:image:width" content="600" />
     <meta property="og:image:height" content="600" />
-    <meta property="og:image:alt" content="Leo Zhang by the coast" />
     <meta name="twitter:card" content="summary" />
-    <meta property="og:description" content="Work, projects, and contact information for Leo Zhang, a software engineer in the San Francisco Bay Area." />
-    <meta
-      name="description"
-      content="Wanquan (Leo) Zhang, software engineer at PlayStation in the San Francisco Bay Area. Experience at Discover, projects, résumé, and contact information."
-    />
     <link rel="icon" type="image/jpeg" href="%BASE_URL%leo.jpg" />
     <link rel="license" href="%BASE_URL%credits.txt" />
     <link rel="preload" href="/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      let theme;
+      let theme, language;
       try {
         theme = localStorage.getItem("theme");
+        language = localStorage.getItem("dev-sphere.locale");
       } catch {
         // Private browsing may disable storage.
+      }
+      // Restore a preference on new visits while keeping Back and Forward usable.
+      const home = "%BASE_URL%";
+      const chinesePage = home + "zh-cn/";
+      const newVisit = performance.getEntriesByType("navigation")[0]?.type === "navigate";
+      const prefersChinese = newVisit && location.pathname === home && language === "zh-CN";
+      if (prefersChinese || location.pathname === chinesePage.slice(0, -1)) {
+        location.replace(chinesePage + location.search + location.hash);
       }
       if (theme === "night" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)) {
         document.documentElement.dataset.theme = "night";

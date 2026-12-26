@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "../locale";
 
 export default function ThemeSwitch() {
+  const { text } = useLanguage();
   const [night, setNight] = useState(false);
-  const label = night ? "Switch to light mode" : "Switch to dark mode";
+  const label = night ? text.lightMode : text.darkMode;
 
   useEffect(() => {
     setNight(document.documentElement.dataset.theme === "night");

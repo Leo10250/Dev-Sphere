@@ -1,33 +1,35 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "../locale";
 import { email } from "../profile";
 
 export default function Email() {
-  const [message, setMessage] = useState("");
+  const { text } = useLanguage();
+  const [result, setResult] = useState<"copied" | "copyFailed" | null>(null);
 
   useEffect(() => {
-    if (!message) return;
-    const timer = window.setTimeout(() => setMessage(""), 2400);
+    if (!result) return;
+    const timer = window.setTimeout(() => setResult(null), 2400);
     return () => window.clearTimeout(timer);
-  }, [message]);
+  }, [result]);
 
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
-      setMessage("Copied");
+      setResult("copied");
     } catch {
-      setMessage("Select the address to copy it.");
+      setResult("copyFailed");
     }
   }
 
   return (
     <div className="email">
       <a href={`mailto:${email}`}>{email}</a>
-      <button type="button" onClick={copyEmail} aria-label="Copy email address" title="Copy email address">
+      <button type="button" onClick={copyEmail} aria-label={text.copyEmail} title={text.copyEmail}>
         <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-          <path d={message === "Copied" ? "m4 12 5 5L20 6" : "M9 9h12v12H9zM15 5V3H3v12h2"} />
+          <path d={result === "copied" ? "m4 12 5 5L20 6" : "M9 9h12v12H9zM15 5V3H3v12h2"} />
         </svg>
       </button>
-      <span role="status">{message}</span>
+      <span role="status">{result && text[result]}</span>
     </div>
   );
 }
